@@ -1,44 +1,51 @@
 // Contact Form Handling
 document.addEventListener('DOMContentLoaded', function() {
     const contactForms = document.querySelectorAll('#contactForm');
-    
+
     contactForms.forEach(form => {
-        form.addEventListener('submit', function(e) {
+        form.addEventListener('submit', async function(e) {
             e.preventDefault();
-            
-            // Get form data
+
+            const submitBtn = form.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+
             const formData = new FormData(form);
-            const data = {};
-            formData.forEach((value, key) => {
-                data[key] = value;
-            });
-            
-            // Create mailto link with form data
-            const subject = encodeURIComponent('Air Duct Cleaning Quote Request');
-            const body = encodeURIComponent(
-                `Name: ${data.name}\n` +
-                `Email: ${data.email}\n` +
-                `Phone: ${data.phone}\n` +
-                `${data.address ? 'Address: ' + data.address + '\n' : ''}` +
-                `Service: ${data.service}\n` +
-                `${data['property-type'] ? 'Property Type: ' + data['property-type'] + '\n' : ''}` +
-                `${data['square-footage'] ? 'Square Footage: ' + data['square-footage'] + '\n' : ''}` +
-                `${data['preferred-date'] ? 'Preferred Date: ' + data['preferred-date'] + '\n' : ''}` +
-                `${data['same-day'] ? 'Same-Day Service Requested: Yes\n' : ''}` +
-                `\nMessage:\n${data.message || 'N/A'}`
-            );
-            
-            // Open email client
-            window.location.href = `mailto:info@alairductcleaning.com?subject=${subject}&body=${body}`;
-            
-            // Show success message
-            alert('Thank you! Your email client will open with your request. Please send the email to complete your submission. We will respond within 24 hours!');
-            
-            // Optionally reset form
-            form.reset();
+
+            try {
+                const data = {};
+                formData.forEach((value, key) => { data[key] = value; });
+                data['_subject'] = 'New Quote Request - AL Air Duct Cleaning Nashville';
+                data['_template'] = 'table';
+
+                const response = await fetch('https://formsubmit.co/ajax/info@alhomeservices.us', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await response.json();
+
+                if (result.success) {
+                    submitBtn.textContent = 'Request Sent!';
+                    submitBtn.style.background = '#1a472a';
+                    // Show success message in page
+                    const successMsg = document.createElement('div');
+                    successMsg.style.cssText = 'background:#e8f5e9;border:2px solid #1a472a;color:#1a472a;padding:20px;border-radius:8px;margin-top:20px;font-size:16px;';
+                    successMsg.innerHTML = '<strong>Thank you! Your request has been sent.</strong><br>We will contact you within 24 hours to schedule your service.';
+                    form.appendChild(successMsg);
+                    form.reset();
+                } else {
+                    throw new Error('Submission failed');
+                }
+            } catch (err) {
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                alert('There was an error sending your request. Please call us at (615) 205-3379.');
+            }
         });
     });
-    
+
     // Smooth scroll for anchor links
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function (e) {
