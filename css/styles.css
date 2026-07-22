@@ -55,6 +55,12 @@ li {
     color: #fff;
 }
 
+.logo img {
+    height: 52px;
+    width: auto;
+    display: block;
+}
+
 .nav-menu ul {
     display: flex;
     list-style: none;
@@ -92,6 +98,10 @@ li {
     background: linear-gradient(135deg, #1a472a 0%, #2d5f3f 100%);
     color: #fff;
     padding: 60px 0;
+}
+
+.hero h2 {
+    color: #fff !important;
 }
 
 .hero-content {

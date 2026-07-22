@@ -1,0 +1,74 @@
+/* Legal Pages (Privacy, Terms, Disclaimer) */
+.legal-content {
+    padding: 60px 0;
+}
+
+.legal-body {
+    max-width: 860px;
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+}
+
+.legal-body h2 {
+    font-size: 24px;
+    color: #1a472a;
+    margin-top: 40px;
+    margin-bottom: 12px;
+    text-align: left;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.legal-body h3 {
+    font-size: 18px;
+    color: #2d5f3f;
+    margin-top: 24px;
+    margin-bottom: 10px;
+}
+
+.legal-body p {
+    margin-bottom: 16px;
+    color: #444;
+}
+
+.legal-body ul {
+    margin: 0 0 20px 0;
+    padding-left: 0;
+    list-style: none;
+}
+
+.legal-body ul li {
+    padding: 5px 0 5px 20px;
+    position: relative;
+    color: #444;
+}
+
+.legal-body ul li::before {
+    content: "–";
+    position: absolute;
+    left: 4px;
+    color: #1a472a;
+}
+
+.legal-body a {
+    color: #ff6b35;
+    text-decoration: underline;
+}
+
+.legal-body a:hover {
+    color: #e55a2b;
+}
+
+.legal-contact {
+    background: #f8f9fa;
+    border-left: 4px solid #1a472a;
+    padding: 20px 24px;
+    border-radius: 0 8px 8px 0;
+    margin-top: 20px;
+}
+
+.legal-contact p {
+    margin-bottom: 6px;
+}
